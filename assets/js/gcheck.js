@@ -7,7 +7,7 @@
    скрипт не считает (например, «Линий в слое (по картинке)»), проверяются по просмотрщику. */
 (function () {
   "use strict";
-  var root = ((document.querySelector('script[src$="assets/js/gcheck.js"]') || {}).src || "").replace(/assets\/js\/gcheck\.js.*$/, "");
+  var root = ((document.querySelector('script[src*="assets/js/gcheck.js"]') || {}).src || "").replace(/assets\/js\/gcheck\.js.*$/, "");
   var KEYS = {
     "Слоев": function (M) { return M.zs.length; },
     "Нить E, мм": function (M) { return M.eSum; },

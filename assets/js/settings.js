@@ -29,7 +29,7 @@
 (function () {
   "use strict";
   var KEY = "add3d-progress", root = document.documentElement;
-  var base = ((document.querySelector('script[src$="assets/js/settings.js"]') || {}).src || "").replace(/assets\/js\/settings\.js.*$/, "");
+  var base = ((document.querySelector('script[src*="assets/js/settings.js"]') || {}).src || "").replace(/assets\/js\/settings\.js.*$/, "");
   var here = location.pathname.replace(/^.*\/(task_\d+\/[^/]+\.html)$/, "$1");
   function el(t, c, txt) { var e = document.createElement(t); if (c) e.className = c; if (txt !== undefined) e.textContent = txt; return e; }
   function load() { try { var p = JSON.parse(localStorage.getItem(KEY) || "{}"); return p && p.parts ? p : {parts: {}}; } catch (e) { return {parts: {}}; } }

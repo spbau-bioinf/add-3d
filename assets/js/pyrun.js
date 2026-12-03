@@ -66,7 +66,7 @@
   var VERSION = "0.27.6";
   var INDEX_URL = "https://cdn.jsdelivr.net/pyodide/v" + VERSION + "/full/";
   var HOME = "/home/pyodide";
-  var root = (document.querySelector('script[src$="assets/js/pyrun.js"]') || {}).src || "";
+  var root = (document.querySelector('script[src*="assets/js/pyrun.js"]') || {}).src || "";
   root = root.replace(/assets\/js\/pyrun\.js.*$/, "");
   var MODTAGS = document.querySelectorAll("script[data-pymod]");
   var MODULES = MODTAGS.length ? Array.prototype.map.call(MODTAGS, function (t) { return t.getAttribute("data-pymod"); }) : ["gen.py", "stats.py"];

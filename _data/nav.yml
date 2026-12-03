@@ -137,7 +137,7 @@
       title: "Практическое занятие #4: навигация"
       menu_title: "Навигация по занятию"
     - url: task_4/task_4-9.html
-      code: "task 4-9"
+      code: "task 4-ref"
       title: "Справка: глоссарий, проблемы и решения"
     - url: task_4/task_4-0.html
       code: "task 4-0"
@@ -177,7 +177,7 @@
       title: "Практическое занятие #5: навигация"
       menu_title: "Навигация по занятию"
     - url: task_5/task_5-10.html
-      code: "task 5-10"
+      code: "task 5-ref"
       title: "Справка: глоссарий, термины, проблемы и решения"
     - url: task_5/task_5-0.html
       code: "task 5-0"

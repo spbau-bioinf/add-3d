@@ -4,7 +4,7 @@
    Ищутся разделы, где есть все слова запроса (без учета регистра; буква «е» находит и свой вариант с двумя точками). */
 (function () {
   "use strict";
-  var root = ((document.querySelector('script[src$="assets/js/search.js"]') || {}).src || "").replace(/assets\/js\/search\.js.*$/, "");
+  var root = ((document.querySelector('script[src*="assets/js/search.js"]') || {}).src || "").replace(/assets\/js\/search\.js.*$/, "");
   var dlg = null, input, list, loading = null;
   function low(s) { return s.toLowerCase().replace(/\u0451/g, "\u0435"); }
   function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
