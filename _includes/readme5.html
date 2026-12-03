@@ -1,0 +1,9 @@
+{%- comment -%}
+  Таблица для записей практики 5 (README.md): {% include readme5.html part="vertebra" %}.
+  part: vertebra, print, pp, cagepos, cagesup, cagechoice или all (несколько — через пробел);
+  bar="no" — без кнопок «Скачать» и «Загрузить». Скрипт и стили — readme-form.js, readme-form.css.
+{%- endcomment -%}
+{%- include root.html -%}
+<link rel="stylesheet" href="{{ root }}assets/css/readme-form.css?v={{ site.time | date: '%s' }}">
+<div class="gv rf" data-rf="{{ include.part }}"{% if include.bar %} data-bar="{{ include.bar }}"{% endif %}><p class="rf__info">Таблица для записей работает со включенным JavaScript; без него заполняйте <code>README.md</code> из архива <code>print_5_start.zip</code> в редакторе кода.</p></div>
+<script src="{{ root }}assets/js/readme-form.js?v={{ site.time | date: '%s' }}" defer></script>

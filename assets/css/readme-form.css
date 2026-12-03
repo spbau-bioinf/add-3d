@@ -1,0 +1,39 @@
+/* readme-form.css — таблицы для записей практики 5 (readme-form.js, _includes/readme5.html).
+   Блок и кнопки — .gv и .tool-btn из tools.css; строки подсказок — .gv__warns. */
+.rf__info { margin: 0 0 0.6rem; font-size: 0.9rem; color: var(--c-muted); }
+.rf__title { margin: 1rem 0 0.4rem; font-weight: 600; }
+.rf__line { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; margin: 0.6rem 0; }
+.rf__line label { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+.rf__grow { flex: 1 1 16rem; }
+.rf__grow .rf__in { flex: 1 1 12rem; }
+.rf__block { display: block; margin: 0.6rem 0; }
+.rf .table-scroll { margin: 0.6rem 0; }
+.rf__table { margin: 0; }
+.content .rf__table th[scope="row"] { font-weight: 400; white-space: nowrap; }
+.rf__in, .rf__sel, .rf__area {
+  min-height: 28px;
+  padding: 0.2rem 0.4rem;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--c-text);
+  background: #ffffff;
+  border: 1px solid var(--c-border);
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+.rf__num { width: 5.5rem; }
+.rf__time { width: 8.5rem; }
+.rf__text { width: 13rem; max-width: 100%; }
+.rf__table .rf__text { width: 11rem; }
+.rf__area { display: block; width: 100%; margin-top: 0.3rem; resize: vertical; }
+.rf__in::placeholder, .rf__area::placeholder { color: var(--c-muted); font-style: italic; opacity: 1; }
+.rf__in:disabled { background: transparent; border-style: dashed; cursor: not-allowed; }
+.rf__in[readonly] { border-style: dotted; }
+.rf .gv__warns li.gv__note { color: inherit; background: transparent; border-color: var(--c-border); }
+[data-theme="dark"] .rf__in, [data-theme="dark"] .rf__sel, [data-theme="dark"] .rf__area { color: var(--c-text); background: var(--c-bg); border-color: #3b4654; }
+[data-theme="dark"] .rf__in:disabled { background: transparent; }
+[data-theme="dark"] .rf .gv__warns li.gv__note { border-color: #4a5260; }
+html[data-palette] .rf__info { color: var(--p-text2); }
+html[data-palette] .rf__in, html[data-palette] .rf__sel, html[data-palette] .rf__area { color: var(--p-text); background: var(--p-bg); border-color: var(--p-border); }
+html[data-palette] .rf__in:disabled { background: transparent; }
+html[data-palette] .rf .gv__warns li.gv__note { color: var(--p-text); background: var(--p-surface); border-color: var(--p-border); }
