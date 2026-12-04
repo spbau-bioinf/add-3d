@@ -18,6 +18,9 @@ var ReadmeForm = (function () {
   var CAGE_NORM_FLAT = [1.33, 6.68, 1616];
 
   var V_POS = {rule: "по правилу", auto: "«Автоориентация»"};
+  // Подсказка к «по правилу» в таблице (tip.js); текст — копия rule5 из _data/tips.yml.
+  var RULE_TIP = "Положение по правилу: позвонок стоит на столе так же, как в позвоночнике стоящего человека. Тело опирается на замыкательную пластинку, дужка с отростками отходит назад и в стороны. Файлы позвонков из папки преподавателя уже лежат так, поворачивать модель не нужно (task 5-1, раздел 4).";
+  function tipRow(r) { r[0] = '<span class="tip" tabindex="0" data-tip="' + RULE_TIP + '">' + r[0] + "</span>"; return r; }
   var C_POS = {flat: "плашмя", side: "на боку", end: "на торце"};
   var C_SUP = {tree: "древовидная (авто)", norm: "обычная (авто)"};
   var PP = [["p1", "стенок 2 → 4"], ["p2", "плотность заполнения 15 → 30 %"], ["p3", "скорость заполнения 270 → 350 мм/с"]];
@@ -294,7 +297,7 @@ var ReadmeForm = (function () {
       return '<div class="rf__line"><label>Фамилия, имя ' + inp("name", "Фамилия, имя", "rf__text") + "</label>" +
         '<label>Мой позвонок <select class="rf__sel" data-k="vert" aria-label="Мой позвонок"><option value="">— выберите —</option>' +
         Object.keys(VERT).map(function (v) { return '<option value="' + v + '">' + v + "</option>"; }).join("") + "</select></label></div>" +
-        table(["Положение", "Поддержка, г", "Итого, г", "Общее время"], [trioRow("vr", "по правилу"), trioRow("va", "«Автоориентация»")]) +
+        table(["Положение", "Поддержка, г", "Итого, г", "Общее время"], [tipRow(trioRow("vr", "по правилу")), trioRow("va", "«Автоориентация»")]) +
         '<div class="rf__line"><label>Выбор ' + sel("v_pos", "Выбранное положение позвонка", V_POS) + "</label>" +
         '<label class="rf__grow">почему (одна фраза) ' + inp("v_why", "Почему выбрано это положение", "rf__text") + "</label></div>";
     },

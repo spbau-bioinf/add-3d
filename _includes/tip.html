@@ -1,0 +1,8 @@
+{%- comment -%}
+  Термин со всплывающей подсказкой: {% include tip.html k="rule5" t="по правилу" %}.
+  Текст подсказки — _data/tips.yml; без k включение только подключает скрипт (нужно, если термины рисует другой скрипт).
+  Скрипт assets/js/tip.js подключается один раз на страницу.
+{%- endcomment -%}
+{%- include root.html -%}
+{%- unless tip_js -%}{%- assign tip_js = true -%}<script src="{{ root }}assets/js/tip.js?v={{ site.time | date: '%s' }}" defer></script>{%- endunless -%}
+{%- if include.k -%}<span class="tip" tabindex="0" data-tip="{{ site.data.tips[include.k] | escape }}">{{ include.t }}</span>{%- endif -%}
