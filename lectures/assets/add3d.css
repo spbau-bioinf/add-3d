@@ -268,3 +268,14 @@ table.grow td { border: 1px solid var(--line); border-radius: 8px; }
 .passport { margin: 0 0 28px; padding: 18px 22px; border-radius: var(--r-lg); border: 1px solid var(--accent); background: var(--surface); }
 .passport h3 { margin-top: 0; }
 strong[id] { scroll-margin-top: 5rem; }
+
+/* Лекция 13, редакция для первокурсников (R-039): блок «Зачем», карточки данных, блоки «Как это считают». */
+.note.why ol { margin: 6px 0 8px; padding-left: 22px; }
+.note.why p + p { margin-top: 8px; }
+.datasets { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; margin: 0 0 24px; }
+.ds { border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); overflow: hidden; }
+.ds img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #fff; }
+.ds p { margin: 0; padding: 10px 12px 12px; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+.ds p b { color: var(--ink); }
+.calc { border-inline-start-color: var(--accent); }
+.calc summary { color: var(--accent); }
