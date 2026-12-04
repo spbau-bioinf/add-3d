@@ -67,7 +67,8 @@
     box.dataset.id = "mt-" + q.id;
     if (q.slide) box.dataset.slide = q.slide;
     box.innerHTML = '<p class="quiz-q">' + typo(q.q) + "</p>" + visualHTML(q) + "<ul>" + ord.map(function (k) {
-      return "<li" + (k === 0 ? " data-correct" : "") + ">" + typo(q.a[k]) + "</li>";
+      var miss = q.miss && q.miss[k] ? ' data-miss="' + esc(q.miss[k]) + '"' : "";  // подсказка к неверному варианту
+      return "<li" + (k === 0 ? " data-correct" : "") + miss + ">" + typo(q.a[k]) + "</li>";
     }).join("") + '</ul><p class="quiz-why">' + typo(q.why) + "</p>";
   });
 

@@ -191,3 +191,80 @@ html.exam-running { overflow: hidden; }
 .exam-stage .exam-fig { margin-bottom: 14px; }
 .exam-stage .exam-fig img { max-height: 46vh; width: auto; }
 .exam-review .exam-fig { margin-top: 10px; }
+
+/* Лекция 13, вторая рецензия сайта (R-038): схемы SVG, пошаговые схемы, карточка файла, расшифровка формул,
+   подсказка к неверному ответу мини-теста, глоссарий, самостоятельное задание. Цвета только из переменных темы. */
+.lecture var.vec { font-weight: 700; }
+.eq-where { margin: -8px 0 18px; padding: 0 .3em; color: var(--ink-2); font-size: 15.5px; line-height: 1.55; }
+.sch { margin: 0 auto 24px; }
+.sch > svg, .sch-anim svg.sch-svg { display: block; width: 100%; height: auto; }
+.sch { overflow-x: auto; }
+.sch > svg { border-radius: var(--r-md); border: 1px solid var(--line); background: var(--surface); }
+.sch figcaption { margin: 8px auto 0; max-width: 68ch; text-align: center; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.sch figcaption b { color: var(--ink-2); font-weight: 600; }
+.sch-anim .anim-stage { overflow-x: auto; }
+.sch-cap { margin: 10px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.sch-svg text { font: 500 14px/1 var(--f-body); fill: var(--ink); }
+.sch-svg .t-s { font-size: 12.5px; fill: var(--ink-2); }
+.sch-svg .t-b { font-weight: 700; }
+.sch-svg .acc, .sch-svg .acc-t { fill: var(--accent); }
+.sch-svg .ok-t { fill: var(--ok); }
+.sch-svg .bad-t { fill: var(--bad); }
+.sch-svg .sun-t { fill: color-mix(in srgb, var(--sun) 70%, var(--ink)); }
+.sch-svg .mk { fill: var(--ink-2); }
+.sch-svg .ln { stroke: var(--ink-2); stroke-width: 1.6; fill: none; }
+.sch-svg .ln-d { stroke-dasharray: 6 5; }
+.sch-svg .thick { stroke-width: 4; }
+.sch-svg .body { stroke: var(--ink); stroke-width: 2.4; }
+.sch-svg .acc-l { stroke: var(--accent); }
+.sch-svg .ok-l { stroke: var(--ok); }
+.sch-svg .bad-l { stroke: var(--bad); }
+.sch-svg .sun-l { stroke: var(--sun); }
+.sch-svg .plane { stroke: var(--ink); stroke-width: 3; }
+.sch-svg .edge { stroke: var(--ink); stroke-width: 3; }
+.sch-svg .box { fill: var(--bg); stroke: var(--line); stroke-width: 1.4; }
+.sch-svg .box.dec { stroke: var(--sun); stroke-width: 2; }
+.sch-svg .box.surf { fill: var(--accent-soft); stroke: var(--accent); }
+.sch-svg .box.hl { fill: var(--accent-soft); stroke: var(--accent); }
+.sch-svg .ctr { fill: var(--surface); stroke: var(--ink-2); stroke-width: 2; }
+.sch-svg .pt { fill: var(--accent); stroke: var(--surface); stroke-width: 1.5; }
+.sch-svg .pt-t { fill: var(--accent-ink); font-size: 12px; }
+.sch-svg .pt.hot { fill: var(--sun); }
+.sch-svg .tri { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+.sch-svg .cam { fill: var(--ink-2); }
+.sch-svg .cl-a { fill: var(--accent); }
+.sch-svg .cl-b { fill: var(--sun); }
+.sch-svg .seg { stroke: var(--line); stroke-width: 6; stroke-linecap: round; }
+.anim svg .fx[data-tone] { box-shadow: none; background: none; }
+.anim svg .fx[data-tone="mark"] { stroke: var(--accent); }
+.anim svg circle.fx[data-tone="mark"] { fill: var(--sun); stroke: var(--ink); }
+.anim svg .fx[data-tone="ok"] { stroke: var(--ok); }
+.anim svg .fx[data-tone="bad"] { stroke: var(--bad); }
+.sch-table { margin: 12px 0 0; }
+.lecture .sch-table th { width: 38%; font: 600 15px/1.45 var(--f-body); letter-spacing: 0; text-transform: none; text-align: start; color: var(--ink-2); }
+.stack { display: grid; }
+.stack > span { grid-area: 1 / 1; padding: 0 4px; justify-self: start; }
+.c3d { display: grid; grid-template-columns: minmax(0, 256px) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 640px) { .c3d { grid-template-columns: minmax(0, 1fr); } }
+.c3d-img { display: grid; position: relative; max-width: 256px; }
+.c3d-img > * { grid-area: 1 / 1; width: 100%; height: auto; border-radius: var(--r-sm); }
+.c3d-img .xhair { pointer-events: none; }
+.c3d-img .xhair line, .c3d-img .xhair circle { stroke: #ffbe55; stroke-width: 1.4; fill: none; }
+.grow-box { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; }
+.grow-box > div { flex: 1 1 260px; display: grid; }
+.grow-box > div > .grow-step { grid-area: 1 / 1; margin: 0; }
+table.grow { width: auto; border-collapse: separate; border-spacing: 6px; }
+table.grow td, table.grow th { width: 52px; height: 44px; text-align: center; font: 600 17px var(--f-mono); }
+table.grow td { border: 1px solid var(--line); border-radius: 8px; }
+.card-file { margin: 0 0 24px; padding: 16px 20px; border-radius: var(--r-lg); border: 1px solid var(--line); background: var(--surface); }
+.card-file .card-title { margin: 0 0 8px; }
+.card-file .card-list { margin: 0 0 14px; padding-left: 20px; font-size: 15.5px; }
+.card-file .fig { margin-bottom: 0; }
+.quiz-miss { margin: 10px 0 0; padding: 9px 13px; border-radius: var(--r-md); background: var(--bad-soft); color: var(--ink); font-size: 15px; line-height: 1.5; }
+.gloss { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 18px; margin: 0 0 24px; }
+.gloss dt { font-weight: 600; }
+.gloss dd { margin: 0; color: var(--ink-2); }
+@media (max-width: 560px) { .gloss { grid-template-columns: minmax(0, 1fr); } .gloss dd { margin-bottom: 8px; } }
+.passport { margin: 0 0 28px; padding: 18px 22px; border-radius: var(--r-lg); border: 1px solid var(--accent); background: var(--surface); }
+.passport h3 { margin-top: 0; }
+strong[id] { scroll-margin-top: 5rem; }

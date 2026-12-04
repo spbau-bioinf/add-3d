@@ -925,6 +925,7 @@
       b.type = "button";
       b.innerHTML = '<span class="key">' + "АБВГДЕ"[j] + "</span><span>" + li.innerHTML + "</span>";
       if (li.hasAttribute("data-correct")) b.dataset.correct = "";
+      if (li.dataset.miss) b.dataset.miss = li.dataset.miss;
       b.addEventListener("click", function () { pick(b); });
       box.appendChild(b);
     });
@@ -936,12 +937,19 @@
       b.classList.add("right");
       box.querySelectorAll("button").forEach(function (x) { x.disabled = true; });
       q.classList.add("solved"); q.querySelector(".quiz-state").textContent = "Верно";
+      var miss = q.querySelector(".quiz-miss"); if (miss) miss.hidden = true;
       if (why) why.hidden = false;
     }
     function pick(b) {
       if ("correct" in b.dataset) { finish(b); onSolve(key); return; }
       b.classList.remove("wrong"); void b.offsetWidth; b.classList.add("wrong");
       q.querySelector(".quiz-state").textContent = "Попробуйте еще раз";
+      // Подсказка к неверному варианту (поле miss банка), без раскрытия верного ответа
+      if (b.dataset.miss) {
+        var miss = q.querySelector(".quiz-miss");
+        if (!miss) { miss = document.createElement("p"); miss.className = "quiz-miss"; miss.setAttribute("role", "status"); box.after(miss); }
+        miss.textContent = b.dataset.miss; miss.hidden = false;
+      }
     }
     document.addEventListener("pylec:restore", function (e) { if (e.detail === key) finish(box.querySelector("[data-correct]")); });
     return key;
